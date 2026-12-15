@@ -38,8 +38,8 @@ article:not(.item){background:white;padding:20px;border-radius:16px;margin-botto
 h3{font-size:1.5rem;color:var(--green)}h4{font-size:1rem;font-weight:650}
 .row{padding:13px 0;border-bottom:1px solid var(--line);align-items:baseline}.row:last-child{border:none}dd,.price{text-align:right;flex:none;max-width:44%;font-variant-numeric:tabular-nums;font-weight:600}dd small{display:block;font-size:.95rem;font-weight:400}
 .kit-price,.section p,.normal p{margin:14px 0}.kit-terms{border-top:2px solid #977d4c;padding-top:12px}.kit-terms h4{color:var(--wine)}.kit-terms p{margin:2px 0 14px}
-.section .btn{margin-top:12px}#loja h2{font-size:2rem}#loja label{display:block;font-weight:600;margin:18px 0 8px}
-input{padding:12px;border:1px solid #897d6e;border-radius:10px;width:100%;min-width:0;color:#25211d;background:white}
+.section .btn{margin-top:12px}#loja h2{font-size:2rem}#loja label[for="search"]{display:block;font-weight:600;margin:18px 0 8px}
+#search{padding:12px;border:1px solid #897d6e;border-radius:10px;width:100%;min-width:0;color:#25211d;background:white}
 input::placeholder{color:#605b52}.tools{flex-wrap:wrap}.tools input{flex:1 1 11rem}
 #resultado{margin-top:10px}.category h3{margin:26px 0 6px}.category>p{margin:12px 0}
 .item{border-bottom:1px solid var(--line);padding:16px 0}.item p,.note{color:#554d42;margin-top:4px}
@@ -55,11 +55,13 @@ input::placeholder{color:#605b52}.tools{flex-wrap:wrap}.tools input{flex:1 1 11r
 @media(max-height:430px){.barra{position:static}html{scroll-padding-top:8px}}
 @media print{.barra,button,.btn,.social,.tools,nav,.subir{display:none!important}}#especial:not([open]) summary span{display:none}#especial:not([open]) summary:after{content:"Abrir cardápio de Natal"}.barra #revisar{flex:1;min-height:54px;font-size:1rem}
 #revisar:disabled{background:#f3f1ea;color:#45423d;border-color:#b5b1a8;cursor:default}
-.marca{display:flex;gap:12px;align-items:center;min-height:48px;cursor:pointer}
-.marca input{appearance:auto;width:1.45rem;height:1.45rem;margin:0;flex:none;accent-color:#08613e;cursor:pointer}
+:root{--box:1.45rem;--separacao:16px;--recuo:calc(var(--box) + var(--separacao))}
+@media(max-width:680px){:root{--separacao:12px}}
+.marca{display:flex;gap:var(--separacao);margin:0;align-items:center;min-height:48px;cursor:pointer}
+.marca input{appearance:auto;width:var(--box);height:var(--box);padding:0;margin:0;flex:none;accent-color:#08613e;cursor:pointer}
 .item,.row:has(.marca){cursor:pointer;align-items:center}
-.item:has(:checked),.row:has(:checked),.kit-sheet:has(:checked){background:#e0f3e7;box-shadow:inset 4px 0 #08613e;padding-left:10px;padding-right:8px}
-.item>div,dt{min-width:0}.item p{margin-left:2.1rem}
+.item:has(:checked),.row:has(:checked),.kit-sheet:has(:checked){background:#e0f3e7;box-shadow:inset 4px 0 #08613e;}
+.item>div,dt{min-width:0}.item p{margin-left:var(--recuo)}
 .guia{color:#164832;font-weight:600;margin:14px 0}
 dialog{width:min(94vw,570px);max-height:90dvh;border:none;border-radius:18px;padding:0 18px 20px;background:#fffdf8;color:#27241e}
 dialog::backdrop{background:#11251ed1}body:has(dialog[open]){overflow:hidden}
@@ -70,8 +72,12 @@ dialog textarea{width:100%;font:inherit;border:1px solid #807c71;padding:10px;bo
 .escolha{border-block-start:1px solid var(--line);padding:14px 0}.escolha small{display:block;color:#615344;font-size:.9rem}
 .linha{margin-top:8px}.qtd button{width:48px;font-size:1.28rem;padding:4px}.qtd button:disabled{opacity:.5;cursor:default}.tirar{border:0;padding:8px;color:var(--wine);text-decoration:underline;background:none}
 #lista{margin-bottom:14px;border-bottom:1px solid var(--line)}
-@media(max-width:420px){.item,.row:has(.marca){display:block}.item .price,.row:has(.marca) dd{max-width:none;text-align:left;display:block;margin:0 0 0 2.1rem}.row:has(.marca) small{display:inline}.barra #revisar{font-size:.95rem}}
-@media(max-height:430px){.barra{position:sticky}html{scroll-padding-top:var(--bar)}}</style><script>
+@media(max-width:420px){.item,.row:has(.marca){display:block}.item .price,.row:has(.marca) dd{max-width:none;text-align:left;display:block;margin:0 0 0 var(--recuo)}.row:has(.marca) small{display:inline}.barra #revisar{font-size:.95rem}}
+@media(max-height:430px){.barra{position:sticky}html{scroll-padding-top:var(--bar)}}
+.item,.row:has(.marca){padding-inline:10px;column-gap:20px}
+.item p{margin-top:0}
+@media(min-width:851px){.item{padding:14px 16px}.row:has(.marca){padding-inline:12px}}
+</style><script>
 const campanha={ativa:true,inicio:'2026-11-01',pedidosAte:'2026-12-22',fim:'2026-12-25'};
 function atualizar(){
  const hoje=new Date(Date.now()-10800000).toISOString().slice(0,10);
